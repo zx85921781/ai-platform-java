@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ai-platform
+
+# ============================================
+# AI 平台配置
+# ============================================
+ai:
+  # OpenAI 配置 (必填)
+  openai:
+    api-key: ${OPENAI_API_KEY:sk-your-api-key-here}
+    base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1}
+    chat-model: ${OPENAI_CHAT_MODEL:gpt-4o}
+    image-model: ${OPENAI_IMAGE_MODEL:dall-e-3}
+
+  # Replicate 配置 (可选，用于视频生成)
+  replicate:
+    api-key: ${REPLICATE_API_KEY:}
+
+# 日志
+logging:
+  level:
+    com.aiplatform: DEBUG
